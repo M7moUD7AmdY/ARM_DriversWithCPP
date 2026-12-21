@@ -68,9 +68,9 @@ uintptr_t GPIO::GetReg() const
     return GPIOport.RCC_reg;
 }
 
-int GPIO::GetBit() const
+uint32_t GPIO::GetBit() const
 {
-    return GPIOport.RCC_reg;
+    return GPIOport.RCC_bit;
 }
 
 void GPIO::SetMode(Pin_t Pin, GPIO_Mode Mode)
@@ -126,4 +126,13 @@ PinState GPIO::ReadPin(Pin_t Pin)
     Register32 GPIO_Register(GPIOport.IDR);
 
     return GPIO_Register.read(static_cast<uint32_t>(Pin)) ? PinState::High : PinState::Low;
+}
+
+void GPIO::WritePin(Pin_t Pin, PinState State)
+{
+    const uint32_t Mask = 1UL << static_cast<uint32_t>(Pin);
+
+    // BSRR sets, BRR resets: a single store, atomic w.r.t. interrupts
+    Register32 GPIO_Register((State == PinState::High) ? GPIOport.BSRR : GPIOport.BRR);
+    GPIO_Register.write(Mask);
 }

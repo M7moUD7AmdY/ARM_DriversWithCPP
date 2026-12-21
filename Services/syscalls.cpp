@@ -48,4 +48,14 @@ int _getpid(void)
     return 1;
 }
 
+// Called by __libc_init_array(). Normally provided by crti.o, which is not
+// linked because of -nostartfiles.
+void _init(void)
+{
+}
+
+void _fini(void)
+{
+}
+
 }

@@ -1,0 +1,21 @@
+# CMake / Ninja build output
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+
+# Compiler / linker artefacts
+*.o
+*.obj
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+*.d
+
+# Editor / IDE (machine-specific)
+**/.vscode/
+.idea/
+*.swp

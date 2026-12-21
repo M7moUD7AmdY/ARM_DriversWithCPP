@@ -94,7 +94,8 @@ public:
 
     uintptr_t GetReg() const;
 
-    int GetBit() const;
+    // RCC enable bit as a MASK (e.g. IOPCEN = 1 << 4)
+    uint32_t GetBit() const;
 
     void SetMode(Pin_t Pin, GPIO_Mode Mode);
 
